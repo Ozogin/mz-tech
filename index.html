@@ -7,34 +7,46 @@
 <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Montserrat:wght@400;600;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#05040a; --panel:rgba(15, 10, 25, 0.6);
-  --text:#fff; --muted:#a09eb5;
-  --accent:#ff6600; --accent-2:#9d00ff; --green:#00ff88; --red:#ff0033; --gold:#ffcc00; --blue:#00ccff;
-  --border:rgba(255, 102, 0, 0.3); --border-2:rgba(157, 0, 255, 0.4);
-  --glow-orange:0 0 25px rgba(255, 102, 0, 0.6); --glow-purple:0 0 25px rgba(157, 0, 255, 0.6);
+  /* ЗИМНЯЯ ПАЛИТРА */
+  --bg:#0a1020; --panel:rgba(20, 30, 50, 0.7);
+  --text:#f0f8ff; --muted:#a0b8d0;
+  --accent:#00ccff; --accent-2:#ff3366; --green:#00ffaa; --red:#ff2255; --gold:#ffd700; --blue:#00aaff;
+  --border:rgba(0, 204, 255, 0.3); --border-2:rgba(255, 51, 102, 0.4);
+  --glow-orange:0 0 25px rgba(0, 204, 255, 0.6); --glow-purple:0 0 25px rgba(255, 51, 102, 0.6);
   --glass-blur: blur(15px); --radius: 24px;
 }
 body.theme-samhain{
-  --bg:#040a06; --accent:#00ffcc; --accent-2:#ff0033;
-  --border:rgba(0, 255, 204, 0.3); --border-2:rgba(255, 0, 51, 0.4);
-  --glow-orange:0 0 25px rgba(0, 255, 204, 0.6); --glow-purple:0 0 25px rgba(255, 0, 51, 0.6);
+  --bg:#1a0a14; --accent:#ff00aa; --accent-2:#00ffcc;
+  --border:rgba(255, 0, 170, 0.3); --border-2:rgba(0, 255, 204, 0.4);
+  --glow-orange:0 0 25px rgba(255, 0, 170, 0.6); --glow-purple:0 0 25px rgba(0, 255, 204, 0.6);
 }
 *{box-sizing:border-box;margin:0;padding:0; -webkit-tap-highlight-color: transparent;}
 body{
   background:var(--bg); color:var(--text); font-family:'Montserrat',sans-serif;
   min-height:100vh; display:flex; flex-direction:column; align-items:center;
   padding:20px; overflow-x:hidden; transition:background .5s; user-select:none;
-  background-image: radial-gradient(circle at 10% 20%, rgba(157, 0, 255, 0.1) 0%, transparent 40%),
-                    radial-gradient(circle at 90% 80%, rgba(255, 102, 0, 0.1) 0%, transparent 40%);
+  background-image: radial-gradient(circle at 10% 20%, rgba(0, 204, 255, 0.15) 0%, transparent 40%),
+                    radial-gradient(circle at 90% 80%, rgba(255, 51, 102, 0.15) 0%, transparent 40%);
 }
-body.theme-samhain { background-image: radial-gradient(circle at 10% 20%, rgba(0, 255, 204, 0.1) 0%, transparent 40%), radial-gradient(circle at 90% 80%, rgba(255, 0, 51, 0.1) 0%, transparent 40%); }
-h1,h2{font-family:'Creepster',cursive;letter-spacing:3px;}
-h1{color:var(--accent);font-size:42px;text-shadow:var(--glow-orange);}
-h2{color:var(--accent-2);font-size:32px;text-shadow:var(--glow-purple);}
+body.theme-samhain { background-image: radial-gradient(circle at 10% 20%, rgba(255, 0, 170, 0.15) 0%, transparent 40%), radial-gradient(circle at 90% 80%, rgba(0, 255, 204, 0.15) 0%, transparent 40%); }
 
-.fog{position:fixed;inset:0;background:url('https://www.transparenttextures.com/patterns/foggy-birds.png');opacity:.2;z-index:0;pointer-events:none;animation:fogMove 60s linear infinite;}
-@keyframes fogMove{0%{background-position:0 0;}100%{background-position:1000px 1000px;}}
-.web{position:fixed;width:250px;height:280px;z-index:1;pointer-events:none;opacity:0.4;}
+h1,h2{font-family:'Creepster',cursive;letter-spacing:3px;}
+h1{color:var(--gold);font-size:42px;text-shadow:0 0 25px var(--gold);}
+h2{color:var(--accent);font-size:32px;text-shadow:var(--glow-orange);}
+
+/* Снегопад */
+.snowflake {
+    position: fixed; top: -10px; color: #fff; font-size: 1em; opacity: 0.8;
+    pointer-events: none; z-index: 1; animation: fall linear infinite;
+    text-shadow: 0 0 5px #a8d8ff;
+}
+@keyframes fall {
+    0% { transform: translateY(-10vh) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(360deg); }
+}
+
+.fog{position:fixed;inset:0;background:url('https://www.transparenttextures.com/patterns/foggy-birds.png');opacity:.1;z-index:0;pointer-events:none;}
+.web{position:fixed;width:250px;height:280px;z-index:1;pointer-events:none;opacity:0.2;}
 .web.tl{top:0;left:0;} .web.tr{top:0;right:0;transform:scaleX(-1);} .web.bl{bottom:0;left:0;transform:scaleY(-1);} .web.br{bottom:0;right:0;transform:scale(-1,-1);}
 .web path{stroke:var(--accent);filter:drop-shadow(0 0 8px var(--accent));}
 
@@ -48,8 +60,8 @@ h2{color:var(--accent-2);font-size:32px;text-shadow:var(--glow-purple);}
 }
 .hud-left, .hud-right { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
 .hud-stat {
-    display: flex; align-items: center; gap: 8px; background: rgba(0,0,0,0.3);
-    padding: 6px 12px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.05);
+    display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.05);
+    padding: 6px 12px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.1);
     font-size: 14px; font-weight: 600; cursor: pointer; transition: transform 0.2s;
 }
 .hud-stat:active { transform: scale(0.95); }
@@ -65,12 +77,12 @@ h2{color:var(--accent-2);font-size:32px;text-shadow:var(--glow-purple);}
     font-size: 13px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 6px;
 }
 .hud-btn:hover { background: var(--accent); color: #000; box-shadow: var(--glow-orange); }
-.hud-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(255,102,0,0.1); }
+.hud-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(0,204,255,0.1); }
 
 /* Табы */
 .tabs{width:100%;max-width:1200px;display:flex;gap:15px;margin-bottom:25px;z-index:10;flex-wrap:wrap;}
 .tab-btn{flex:1;padding:16px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);color:var(--muted);font-weight:900;font-size:16px;cursor:pointer;border-radius:16px;transition:all .3s;text-transform:uppercase;letter-spacing:1px;}
-.tab-btn.active{background:linear-gradient(135deg, rgba(157,0,255,0.2), rgba(255,102,0,0.2));color:#fff;border-color:var(--accent-2);box-shadow:0 0 15px rgba(157,0,255,0.3);}
+.tab-btn.active{background:linear-gradient(135deg, rgba(0,204,255,0.2), rgba(255,51,102,0.2));color:#fff;border-color:var(--accent);box-shadow:0 0 15px rgba(0,204,255,0.3);}
 
 .tab-content{display:none;width:100%;max-width:1200px;z-index:10;}
 .tab-content.active{display:flex;flex-wrap:wrap;gap:25px;justify-content:center;animation:fadeIn .4s ease-out;}
@@ -89,9 +101,7 @@ h2{color:var(--accent-2);font-size:32px;text-shadow:var(--glow-purple);}
 .credits span{font-weight:900;}
 
 /* ===== КРАСИВЫЕ КНОПКИ СТАРТ/СТОП ===== */
-.btns {
-    display: flex; gap: 15px; margin-top: 25px;
-}
+.btns { display: flex; gap: 15px; margin-top: 25px; }
 .btn {
     flex: 1; padding: 18px 20px; border: none; border-radius: 16px;
     color: #fff; font-weight: 900; font-size: 16px; text-transform: uppercase;
@@ -106,23 +116,23 @@ h2{color:var(--accent-2);font-size:32px;text-shadow:var(--glow-purple);}
 }
 .btn:hover::before { left: 100%; }
 .btn.start {
-    background: linear-gradient(135deg, #ff6600, #a03d00);
-    box-shadow: 0 8px 20px rgba(255, 102, 0, 0.4), inset 0 2px 0 rgba(255,255,255,0.2);
+    background: linear-gradient(135deg, #00ccff, #0066cc);
+    box-shadow: 0 8px 20px rgba(0, 204, 255, 0.4), inset 0 2px 0 rgba(255,255,255,0.2);
 }
-.btn.start:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 12px 30px rgba(255, 102, 0, 0.6); }
+.btn.start:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 12px 30px rgba(0, 204, 255, 0.6); }
 .btn.start:active { transform: translateY(0) scale(0.98); }
 .btn.stop {
-    background: linear-gradient(135deg, #ff0033, #8b1a1a);
-    box-shadow: 0 8px 20px rgba(255, 0, 51, 0.4), inset 0 2px 0 rgba(255,255,255,0.2);
+    background: linear-gradient(135deg, #ff3366, #990033);
+    box-shadow: 0 8px 20px rgba(255, 51, 102, 0.4), inset 0 2px 0 rgba(255,255,255,0.2);
 }
-.btn.stop:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 12px 30px rgba(255, 0, 51, 0.6); }
+.btn.stop:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 12px 30px rgba(255, 51, 102, 0.6); }
 .btn.stop:active { transform: translateY(0) scale(0.98); }
 .btn .btn-icon { font-size: 18px; }
 
 /* ===== ИГРА 1: РИТУАЛ ПРИЗЫВА ===== */
 .game-area{
     position:relative; width:100%; height:380px;
-    background: radial-gradient(circle at 50% 100%, #1a052b 0%, #05010a 100%);
+    background: radial-gradient(circle at 50% 100%, #0a1a2a 0%, #05010a 100%);
     border:2px solid var(--border-2); border-radius:20px; margin-top:20px;
     overflow:hidden; box-shadow:inset 0 0 60px rgba(0,0,0,1);
     cursor:crosshair; touch-action: none;
@@ -133,13 +143,11 @@ h2{color:var(--accent-2);font-size:32px;text-shadow:var(--glow-purple);}
     padding: 8px 16px; border-radius: 30px; border: 1px solid var(--accent);
     box-shadow: 0 0 15px var(--accent);
 }
-.ritual-quest span {
-    font-size: 24px; filter: drop-shadow(0 0 5px #fff); opacity: 0.5; transition: all 0.3s;
-}
+.ritual-quest span { font-size: 24px; filter: drop-shadow(0 0 5px #fff); opacity: 0.5; transition: all 0.3s; }
 .ritual-quest span.active-step { opacity: 1; transform: scale(1.2); filter: drop-shadow(0 0 10px var(--gold)); }
 #cauldron{
     position:absolute; bottom:15px; left:50%; transform:translateX(-50%);
-    font-size:70px; z-index:5; filter:drop-shadow(0 0 25px var(--green)); transition:left .1s ease-out;
+    font-size:70px; z-index:5; filter:drop-shadow(0 0 25px var(--blue)); transition:left .1s ease-out;
 }
 .falling-item{
     position:absolute; font-size:40px; z-index:4; pointer-events:none; filter:drop-shadow(0 0 15px #fff);
@@ -161,8 +169,8 @@ h2{color:var(--accent-2);font-size:32px;text-shadow:var(--glow-purple);}
 .duel-bars { width: 100%; display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
 .bar-container { width: 100%; background: rgba(0,0,0,0.5); border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,0.2); height: 20px; position: relative; }
 .bar-fill { height: 100%; transition: width 0.3s ease-out; }
-.bar-fill.boss-hp { background: linear-gradient(90deg, #ff0033, #ff6666); }
-.bar-fill.player-mana { background: linear-gradient(90deg, #00ccff, #66ffff); }
+.bar-fill.boss-hp { background: linear-gradient(90deg, #ff2255, #ff6688); }
+.bar-fill.player-mana { background: linear-gradient(90deg, #00aaff, #66ccff); }
 .bar-label { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 10px; font-weight: 900; color: #fff; text-shadow: 0 0 5px #000; letter-spacing: 1px; }
 
 .monster-container { position: relative; margin: 10px 0; }
@@ -186,8 +194,8 @@ h2{color:var(--accent-2);font-size:32px;text-shadow:var(--glow-purple);}
 .spell-btn.fire:hover { background: #ff4400; color: #fff; }
 .spell-btn.ice { border-color: #00ccff; color: #00ccff; }
 .spell-btn.ice:hover { background: #00ccff; color: #fff; }
-.spell-btn.light { border-color: #ffcc00; color: #ffcc00; }
-.spell-btn.light:hover { background: #ffcc00; color: #fff; }
+.spell-btn.light { border-color: #ffd700; color: #ffd700; }
+.spell-btn.light:hover { background: #ffd700; color: #fff; }
 
 /* Модалки */
 .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:200;justify-content:center;align-items:center;flex-direction:column;text-align:center;padding:20px;backdrop-filter:blur(5px);}
@@ -198,13 +206,13 @@ h2{color:var(--accent-2);font-size:32px;text-shadow:var(--glow-purple);}
 .ach-btn:hover{opacity:1;transform:scale(1.1);}
 
 .toast-container{position:fixed;top:20px;right:20px;z-index:300;display:flex;flex-direction:column;gap:10px;pointer-events:none;}
-.toast{background:linear-gradient(135deg, var(--gold), #cc9900);color:#000;padding:15px 25px;border-radius:12px;font-weight:900;box-shadow:0 10px 30px rgba(255,204,0,0.5);display:flex;align-items:center;gap:15px;transform:translateX(120%);transition:transform .4s cubic-bezier(0.175, 0.885, 0.32, 1.275);border:2px solid #fff;}
+.toast{background:linear-gradient(135deg, var(--gold), #cc9900);color:#000;padding:15px 25px;border-radius:12px;font-weight:900;box-shadow:0 10px 30px rgba(255,215,0,0.5);display:flex;align-items:center;gap:15px;transform:translateX(120%);transition:transform .4s cubic-bezier(0.175, 0.885, 0.32, 1.275);border:2px solid #fff;}
 .toast.show{transform:translateX(0);}
 .toast-icon{font-size:30px;}
 
 .ach-list{display:flex;flex-direction:column;gap:12px;width:100%;max-width:600px;}
 .ach-item{display:flex;align-items:center;gap:15px;padding:12px;background:rgba(255,255,255,0.05);border-radius:12px;border:1px solid rgba(255,255,255,0.1);opacity:0.5;transition:all .3s;text-align:left;}
-.ach-item.unlocked{opacity:1;border-color:var(--gold);background:rgba(255,204,0,0.1);}
+.ach-item.unlocked{opacity:1;border-color:var(--gold);background:rgba(255,215,0,0.1);}
 .ach-icon{font-size:24px;}
 .ach-text b{color:#fff;font-size:15px;}
 .ach-text span{display:block;color:var(--muted);font-size:12px;margin-top:2px;}
@@ -212,16 +220,16 @@ h2{color:var(--accent-2);font-size:32px;text-shadow:var(--glow-purple);}
 .changelog{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:35px;width:100%;text-align:left;backdrop-filter:var(--glass-blur);}
 .changelog ul{list-style:none;padding:0;}
 .changelog li{margin-bottom:15px;padding-left:25px;position:relative;color:#ccc;font-size:15px;line-height:1.6;}
-.changelog li::before{content:'🎃';position:absolute;left:0;top:2px;filter:drop-shadow(0 0 5px var(--accent));}
+.changelog li::before{content:'❄️';position:absolute;left:0;top:2px;filter:drop-shadow(0 0 5px var(--accent));}
 .changelog li b{color:var(--accent);font-size:16px;}
 
 /* ===== НОВОГОДНИЙ ВИДЖЕТ ===== */
 .newyear-widget {
     position: fixed; top: 20px; right: 20px; z-index: 100; width: 230px;
-    background: linear-gradient(180deg, rgba(180, 220, 255, 0.15) 0%, rgba(20, 30, 50, 0.85) 100%);
-    border: 2px solid rgba(150, 210, 255, 0.6); border-radius: 20px;
+    background: linear-gradient(180deg, rgba(180, 220, 255, 0.2) 0%, rgba(20, 30, 50, 0.9) 100%);
+    border: 2px solid rgba(150, 210, 255, 0.7); border-radius: 20px;
     padding: 12px 12px 14px; text-align: center; backdrop-filter: blur(10px);
-    box-shadow: 0 0 30px rgba(100, 180, 255, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.05);
+    box-shadow: 0 0 30px rgba(100, 180, 255, 0.5), inset 0 0 20px rgba(255, 255, 255, 0.1);
     font-family: 'Montserrat', sans-serif; transition: transform 0.3s;
 }
 .newyear-widget:hover { transform: translateY(-3px); }
@@ -231,7 +239,7 @@ h2{color:var(--accent-2);font-size:32px;text-shadow:var(--glow-purple);}
 .ny-santa-svg { position: absolute; top: 0; left: 50%; transform: translateX(-50%) translateY(0); width: 70px; height: 70px; animation: santaSwing 2.5s ease-in-out infinite; transform-origin: top center; filter: drop-shadow(0 0 10px rgba(255, 50, 50, 0.6)); }
 @keyframes santaSwing { 0%, 100% { transform: translateX(-50%) rotate(-6deg); } 50% { transform: translateX(-50%) rotate(6deg); } }
 .ny-time { margin-top: 6px; display: flex; justify-content: space-between; gap: 4px; }
-.ny-block { flex: 1; background: rgba(0, 20, 40, 0.6); border: 1px solid rgba(150, 210, 255, 0.3); border-radius: 10px; padding: 6px 2px 4px; }
+.ny-block { flex: 1; background: rgba(0, 20, 40, 0.7); border: 1px solid rgba(150, 210, 255, 0.4); border-radius: 10px; padding: 6px 2px 4px; }
 .ny-num { display: block; font-family: 'Courier New', monospace; font-size: 22px; font-weight: 900; color: #fff; text-shadow: 0 0 10px rgba(100, 180, 255, 0.9); line-height: 1; }
 .ny-lbl { display: block; font-size: 9px; letter-spacing: 1px; color: #a8c8e8; margin-top: 3px; text-transform: uppercase; }
 
@@ -298,8 +306,8 @@ h2{color:var(--accent-2);font-size:32px;text-shadow:var(--glow-purple);}
 <!-- ===== HUD ===== -->
 <div class="hud">
     <div class="hud-left">
-        <div class="hud-stat" id="hud-click-score" title="Кликни по тыкве!">
-            <span class="icon">🎃</span> <span class="val" id="hud-score">0</span>
+        <div class="hud-stat" id="hud-click-score" title="Кликни по снежинке!">
+            <span class="icon">❄️</span> <span class="val" id="hud-score">0</span>
         </div>
         <div class="hud-stat"><span class="icon">❤️</span> <span class="val lives" id="hud-lives">3</span></div>
         <div class="hud-stat"><span class="icon">🏆</span> <span class="val best" id="hud-best">0</span></div>
@@ -308,7 +316,7 @@ h2{color:var(--accent-2);font-size:32px;text-shadow:var(--glow-purple);}
     <div class="hud-right">
         <button class="hud-btn active" id="lang-ru">RU</button>
         <button class="hud-btn" id="lang-en">EN</button>
-        <button class="hud-btn" id="theme-toggle">🎃 Тыква</button>
+        <button class="hud-btn" id="theme-toggle">🎄 Зима</button>
         <button class="hud-btn" id="music-toggle">🔇 Музыка</button>
     </div>
 </div>
@@ -321,7 +329,7 @@ h2{color:var(--accent-2);font-size:32px;text-shadow:var(--glow-purple);}
 <!-- Модалка Секрета -->
 <div class="modal-overlay" id="secret-modal">
     <h1 style="font-size:70px; color:var(--gold); text-shadow:0 0 30px var(--gold);" data-ru="ВЫ НАШЛИ ПАСХАЛКУ!" data-en="YOU FOUND THE EASTER EGG!">ВЫ НАШЛИ ПАСХАЛКУ!</h1>
-    <p style="font-size:22px; margin-top:30px; max-width:700px; line-height:1.6; color:#ddd;" data-ru="Древнее пророчество гласит: тот, кто найдёт эту свечу, обретёт вечный онлайн и защиту от снятия. Тыквенный Король приветствует тебя! 👑🎃" data-en="An ancient prophecy says: whoever finds this candle will gain eternal online and protection from removal. The Pumpkin King welcomes you! 👑🎃">Древнее пророчество гласит: тот, кто найдёт эту свечу, обретёт вечный онлайн и защиту от снятия. Тыквенный Король приветствует тебя! 👑🎃</p>
+    <p style="font-size:22px; margin-top:30px; max-width:700px; line-height:1.6; color:#ddd;" data-ru="Древнее пророчество гласит: тот, кто найдёт эту свечу, обретёт вечный онлайн и защиту от снятия. Дед Мороз приветствует тебя! 👑🎄" data-en="An ancient prophecy says: whoever finds this candle will gain eternal online and protection from removal. Santa welcomes you! 👑🎄">Древнее пророчество гласит: тот, кто найдёт эту свечу, обретёт вечный онлайн и защиту от снятия. Дед Мороз приветствует тебя! 👑🎄</p>
     <button onclick="document.getElementById('secret-modal').classList.remove('active')" style="margin-top:40px; padding:15px 35px; background:var(--accent); border:none; border-radius:12px; font-weight:900; font-size:16px; cursor:pointer; color:#000; letter-spacing:1px;" data-ru="ЗАКРЫТЬ" data-en="CLOSE">ЗАКРЫТЬ</button>
 </div>
 
@@ -342,7 +350,7 @@ h2{color:var(--accent-2);font-size:32px;text-shadow:var(--glow-purple);}
   <div class="card" id="card-info">
     <h1 data-ru="Техничка МЗ" data-en="MZ Tech Room">Техничка МЗ</h1>
     <div class="row"><span class="k" data-ru="Имя узла" data-en="Node Name">Имя узла</span><span class="v">Ozogin-MZ-01</span></div>
-    <div class="row"><span class="k" data-ru="Издание" data-en="Edition">Издание</span><span class="v accent" style="color:var(--gold);" data-ru="Cyber Halloween" data-en="Cyber Halloween">Cyber Halloween</span></div>
+    <div class="row"><span class="k" data-ru="Издание" data-en="Edition">Издание</span><span class="v accent" style="color:var(--gold);" data-ru="Winter Edition" data-en="Winter Edition">Winter Edition</span></div>
     <div class="row"><span class="k" data-ru="Время работы" data-en="Uptime">Время работы</span><span class="v accent" id="clock">00:00:00</span></div>
     <div class="row"><span class="k" data-ru="Пинг" data-en="Ping">Пинг</span><span class="v accent" id="ping-display">...</span></div>
     <div class="credits">
@@ -410,6 +418,29 @@ h2{color:var(--accent-2);font-size:32px;text-shadow:var(--glow-purple);}
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
 
+  // ===== СНЕГОПАД =====
+  function createSnow() {
+    const snowContainer = document.createElement('div');
+    snowContainer.style.position = 'fixed';
+    snowContainer.style.inset = '0';
+    snowContainer.style.pointerEvents = 'none';
+    snowContainer.style.zIndex = '1';
+    document.body.appendChild(snowContainer);
+
+    for (let i = 0; i < 50; i++) {
+      const flake = document.createElement('div');
+      flake.className = 'snowflake';
+      flake.innerHTML = '❄';
+      flake.style.left = Math.random() * 100 + 'vw';
+      flake.style.animationDuration = (Math.random() * 3 + 2) + 's';
+      flake.style.animationDelay = Math.random() * 5 + 's';
+      flake.style.fontSize = (Math.random() * 10 + 10) + 'px';
+      flake.style.opacity = Math.random() * 0.5 + 0.3;
+      snowContainer.appendChild(flake);
+    }
+  }
+  createSnow();
+
   // ===== НОВОГОДНИЙ ВИДЖЕТ =====
   function updateNewYear() {
     var now = new Date();
@@ -447,10 +478,10 @@ h2{color:var(--accent-2);font-size:32px;text-shadow:var(--glow-purple);}
 
   // ===== ПЕРЕВОДЫ =====
   var translations = {
-    ru: { start: "Старт", stop: "Стоп", score: "СЧЕТ", lives: "ЖИЗНИ", best: "РЕКОРД", themeP: "🎃 Тема: Тыква", themeS: "🌿 Тема: Самайн", musicOff: "🔇 Музыка: выкл", musicOn: "🎵 Музыка: вкл", fight: "В БОЙ", win: "ПОБЕДА!", lose: "Промах!", startDuel: "Нажми В БОЙ, чтобы начать", achUnlocked: "Достижение получено!", achTitle: "🏆 ДОСТИЖЕНИЯ" },
-    en: { start: "Start", stop: "Stop", score: "SCORE", lives: "LIVES", best: "BEST", themeP: "🎃 Theme: Pumpkin", themeS: "🌿 Theme: Samhain", musicOff: "🔇 Music: off", musicOn: "🎵 Music: on", fight: "FIGHT", win: "VICTORY!", lose: "Miss!", startDuel: "Press FIGHT to begin", achUnlocked: "Achievement Unlocked!", achTitle: "🏆 ACHIEVEMENTS" }
+    ru: { start: "Старт", stop: "Стоп", score: "СЧЕТ", lives: "ЖИЗНИ", best: "РЕКОРД", themeP: "🎄 Зима", themeS: "🌿 Трава", musicOff: "🔇 Музыка: выкл", musicOn: "🎵 Музыка: вкл", fight: "В БОЙ", win: "ПОБЕДА!", lose: "Промах!", startDuel: "Нажми В БОЙ, чтобы начать", achUnlocked: "Достижение получено!", achTitle: "🏆 ДОСТИЖЕНИЯ" },
+    en: { start: "Start", stop: "Stop", score: "SCORE", lives: "LIVES", best: "BEST", themeP: "🎄 Winter", themeS: "🌿 Grass", musicOff: "🔇 Music: off", musicOn: "🎵 Music: on", fight: "FIGHT", win: "VICTORY!", lose: "Miss!", startDuel: "Press FIGHT to begin", achUnlocked: "Achievement Unlocked!", achTitle: "🏆 ACHIEVEMENTS" }
   };
-  var lang = 'ru', theme = 'pumpkin', musicOn = false;
+  var lang = 'ru', theme = 'winter', musicOn = false;
   var score = 0, lives = 3, best = 0, shields = 0;
 
   // ===== ДОСТИЖЕНИЯ =====
@@ -499,8 +530,8 @@ h2{color:var(--accent-2);font-size:32px;text-shadow:var(--glow-purple);}
   // ===== ЯЗЫК =====
   function applyLang() {
     var t = translations[lang];
-    if($('theme-toggle')) $('theme-toggle').textContent = theme === 'pumpkin' ? '🎃 Тыква' : '🌿 Самайн';
-    if($('music-toggle')) $('music-toggle').textContent = musicOn ? '🎵 Вкл' : '🔇 Выкл';
+    if($('theme-toggle')) $('theme-toggle').textContent = theme === 'winter' ? t.themeP : t.themeS;
+    if($('music-toggle')) $('music-toggle').textContent = musicOn ? t.musicOn : t.musicOff;
     if($('start-btn')) {
         var icon = $('start-btn').querySelector('.btn-icon').outerHTML;
         $('start-btn').innerHTML = icon + ' ' + t.start;
@@ -544,8 +575,8 @@ h2{color:var(--accent-2);font-size:32px;text-shadow:var(--glow-purple);}
 
   // ===== ТЕМА =====
   if($('theme-toggle')) $('theme-toggle').addEventListener('click', () => {
-    theme = theme === 'pumpkin' ? 'samhain' : 'pumpkin';
-    document.body.classList.toggle('theme-samhain', theme === 'samhain');
+    theme = theme === 'winter' ? 'grass' : 'winter';
+    document.body.classList.toggle('theme-samhain', theme === 'grass');
     applyLang();
     if(navigator.vibrate) navigator.vibrate(30);
   });
@@ -863,7 +894,8 @@ h2{color:var(--accent-2);font-size:32px;text-shadow:var(--glow-purple);}
     {v:'9.6', ru:'ГЛОБАЛЬНОЕ ОБНОВЛЕНИЕ ИГР: «Ритуал Призыва» и «Дуэль с Тенью».', en:'GLOBAL GAME UPDATE: Summoning Ritual and Duel with Shadow.'},
     {v:'9.7', ru:'Удалён Король Тыкв. Кнопки Старт/Стоп стали красивее.', en:'Pumpkin King removed. Start/Stop buttons are now beautiful.'},
     {v:'9.8', ru:'ИСПРАВЛЕН БАГ: игра не запускалась из-за ошибки в cauldron. Добавлены Щиты, ускорение и идеальный ритуал.', en:'BUGFIX: game didn\'t start due to cauldron error. Added Shields, speed-up and perfect ritual.'},
-    {v:'9.9', ru:'ПОЛНЫЙ ПЕРЕВОД: все элементы (включая кнопки, заголовки и чейнджлог) теперь переводятся на EN и обратно.', en:'FULL TRANSLATION: all elements (including buttons, headers and changelog) now translate to RU and back.'}
+    {v:'9.9', ru:'ПОЛНЫЙ ПЕРЕВОД: все элементы (включая кнопки, заголовки и чейнджлог) теперь переводятся на EN и обратно.', en:'FULL TRANSLATION: all elements (including buttons, headers and changelog) now translate to RU and back.'},
+    {v:'10.0', ru:'НОВОГОДНИЙ СТИЛЬ: зимняя палитра, снегопад, обновлённые кнопки и иконки.', en:'NEW YEAR STYLE: winter palette, snowfall, updated buttons and icons.'}
   ];
 
   function renderChangelog() {
